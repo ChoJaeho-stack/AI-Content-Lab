@@ -1,0 +1,5 @@
+# Only with compose.production-qa.yaml and a fresh isolated project.
+services:
+  db:
+    volumes:
+      - ./db/demo/seed_fictional_railway_screen.sql:/docker-entrypoint-initdb.d/72-screen.sql:ro

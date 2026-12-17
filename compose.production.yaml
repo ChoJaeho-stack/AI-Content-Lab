@@ -1,0 +1,124 @@
+# Single-host deployment. Supply a dedicated --env-file, never the development .env.
+x-service: &service
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "8m", max-file: "3"}
+  networks: [backend]
+  stop_grace_period: 40s
+
+x-app: &app
+  <<: *service
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  read_only: true
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+
+services:
+  db:
+    <<: *service
+    image: mysql:8.4
+    mem_limit: 640m
+    command: ["--innodb-buffer-pool-size=128M", "--max-connections=32", "--performance-schema=OFF", "--binlog-expire-logs-seconds=86400"]
+    environment:
+      MYSQL_DATABASE: contentlab
+      MYSQL_USER: catalog_app
+      MYSQL_PASSWORD: "${LAB_DB_PASSWORD:?Missing application DB password}"
+      MYSQL_ROOT_PASSWORD: "${LAB_ROOT_PASSWORD:?Missing bootstrap password}"
+      MYSQL_ROOT_HOST: localhost
+    volumes:
+      - catalog:/var/lib/mysql
+      - ./db/bootstrap/001_base_schema.sql:/docker-entrypoint-initdb.d/01-base.sql:ro
+      - ./db/migrations/V20261119_01__webtoon_catalog_and_taste.sql:/docker-entrypoint-initdb.d/02-webtoon.sql:ro
+      - ./db/migrations/V20261121_01__webtoon_cover_source_url.sql:/docker-entrypoint-initdb.d/03-cover.sql:ro
+      - ./db/migrations/V20261122_01__kmas_daily_usage.sql:/docker-entrypoint-initdb.d/04-usage.sql:ro
+      - ./db/migrations/V20261122_02__member_ratings_and_token_revocation.sql:/docker-entrypoint-initdb.d/05-auth.sql:ro
+      # V20261125_01 drops a legacy FK absent from the fresh V20261119_01 schema.
+      - ./db/bootstrap/090_runtime_grants.sql:/docker-entrypoint-initdb.d/90-grants.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h 127.0.0.1 -u catalog_app contentlab -e 'SELECT 1 FROM revoked_auth_tokens LIMIT 0' >/dev/null"]
+      interval: 10s
+      timeout: 6s
+      start_period: 150s
+      retries: 10
+
+  redis:
+    <<: *service
+    image: redis:8-alpine
+    mem_limit: 112m
+    tmpfs: ["/data:size=16m"]
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "48mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+
+  ai:
+    <<: *app
+    image: "${LAB_AI_IMAGE:?Set a versioned AI image}"
+    build: {context: ., dockerfile: Dockerfile.ai}
+    mem_limit: 448m
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: contentlab
+      DB_USER: catalog_app
+      DB_PASSWORD: "${LAB_DB_PASSWORD:?Missing application DB password}"
+      CONTENTLAB_AI_MODE: local
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health',timeout=4).close()"]
+      interval: 15s
+      timeout: 7s
+      retries: 5
+      start_period: 60s
+
+  web:
+    <<: *app
+    image: "${LAB_WEB_IMAGE:?Set a versioned web image}"
+    build: ./contentlab
+    networks: [backend, edge]
+    ports: ["127.0.0.1:${LAB_PORT:-18087}:8080"]
+    mem_limit: 768m
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx384m -XX:ActiveProcessorCount=2"
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/contentlab
+      SPRING_DATASOURCE_USERNAME: catalog_app
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "6"
+      SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE: "1"
+      DB_PASSWORD: "${LAB_DB_PASSWORD:?Missing application DB password}"
+      JWT_SECRET: "${LAB_JWT_SECRET:?Missing existing signing key}"
+      CONTENTLAB_AUTH_COOKIE_SECURE: "true"
+      CONTENTLAB_SCHEMA_INIT_ENABLED: "false"
+      SPRING_JPA_HIBERNATE_DDL_AUTO: none
+      SPRING_SQL_INIT_MODE: never
+      MANAGEMENT_SERVER_PORT: "-1"
+      CONTENTLAB_AI_RECOMMEND_URL: http://ai:8000/recommend
+      CONTENTLAB_CACHE_ENABLED: "true"
+      SPRING_DATA_REDIS_URL: redis://redis:6379
+    depends_on:
+      db: {condition: service_healthy}
+      ai: {condition: service_healthy}
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/8080
+          printf 'GET /api/health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
+          read -r version status reason <&3
+          test "$$status" = 200
+      interval: 15s
+      timeout: 6s
+      retries: 6
+      start_period: 210s
+
+networks:
+  backend: {internal: true}
+  edge: {}
+volumes:
+  catalog: {}

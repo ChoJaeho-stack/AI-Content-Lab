@@ -1,0 +1,588 @@
+{
+  "title": "CONTENT LAB   /   03   Redis 캐시와 동시성",
+  "uid": "lab-cache",
+  "editable": false,
+  "schemaVersion": 40,
+  "timezone": "browser",
+  "refresh": "15s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "tags": [
+    "Content Lab"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "적중률",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lab"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 2,
+          "noValue": "—",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lab"
+          },
+          "legendFormat": "적중률",
+          "expr": "100 * sum(rate(contentlab_cache_events_total{outcome=~\"hit\"}[1m])) / sum(rate(contentlab_cache_events_total{outcome=~\"hit|miss\"}[1m]))",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "미적중률",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lab"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 2,
+          "noValue": "—",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "value": 20,
+                "color": "orange"
+              },
+              {
+                "value": 50,
+                "color": "red"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lab"
+          },
+          "legendFormat": "미적중률",
+          "expr": "100 * sum(rate(contentlab_cache_events_total{outcome=~\"miss\"}[1m])) / sum(rate(contentlab_cache_events_total{outcome=~\"hit|miss\"}[1m]))",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "DB 대체 조회   ·   누적",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lab"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "—",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "value": 1,
+                "color": "orange"
+              },
+              {
+                "value": 50,
+                "color": "red"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lab"
+          },
+          "legendFormat": "DB 대체 조회   ·   누적",
+          "expr": "sum(contentlab_cache_events_total{outcome=\"unavailable\"})",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "동일 요청 병합   ·   누적",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lab"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "—",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lab"
+          },
+          "legendFormat": "동일 요청 병합   ·   누적",
+          "expr": "sum(contentlab_cache_events_total{outcome=\"merged\"})",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Redis 읽기   /   적중과 미적중",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lab"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 2,
+          "noValue": "—",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "spanNulls": false,
+            "thresholdsStyle": {
+              "mode": "off"
+            },
+            "axisCenteredZero": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lab"
+          },
+          "legendFormat": "Hit",
+          "expr": "100 * sum(rate(contentlab_cache_events_total{outcome=~\"hit\"}[1m])) / sum(rate(contentlab_cache_events_total{outcome=~\"hit|miss\"}[1m]))",
+          "range": true
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lab"
+          },
+          "legendFormat": "Miss",
+          "expr": "100 * sum(rate(contentlab_cache_events_total{outcome=~\"miss\"}[1m])) / sum(rate(contentlab_cache_events_total{outcome=~\"hit|miss\"}[1m]))",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "장애 관측   /   최근 1분 증가량",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lab"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "—",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "value": 1,
+                "color": "orange"
+              },
+              {
+                "value": 10,
+                "color": "red"
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "spanNulls": false,
+            "thresholdsStyle": {
+              "mode": "dashed"
+            },
+            "axisCenteredZero": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lab"
+          },
+          "legendFormat": "DB fallback",
+          "expr": "sum(increase(contentlab_cache_events_total{outcome=\"unavailable\"}[1m]))",
+          "range": true
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lab"
+          },
+          "legendFormat": "Write failed",
+          "expr": "sum(increase(contentlab_cache_events_total{outcome=\"write-failed\"}[1m]))",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "처리 경로별 초당 이벤트",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lab"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "decimals": 2,
+          "noValue": "—",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "spanNulls": false,
+            "thresholdsStyle": {
+              "mode": "off"
+            },
+            "axisCenteredZero": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lab"
+          },
+          "legendFormat": "{{outcome}}",
+          "expr": "sum by (outcome) (rate(contentlab_cache_events_total[1m]))",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "동시 요청 병합   /   작업별",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lab"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 14,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "decimals": 2,
+          "noValue": "—",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "spanNulls": false,
+            "thresholdsStyle": {
+              "mode": "off"
+            },
+            "axisCenteredZero": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lab"
+          },
+          "legendFormat": "{{operation}}",
+          "expr": "sum by (operation) (rate(contentlab_cache_events_total{outcome=\"merged\"}[1m]))",
+          "range": true
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "type": "dashboards",
+      "tags": [
+        "Content Lab"
+      ],
+      "asDropdown": false,
+      "keepTime": true
+    }
+  ],
+  "templating": {
+    "list": []
+  }
+}

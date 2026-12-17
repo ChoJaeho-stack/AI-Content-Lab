@@ -1,0 +1,12 @@
+# Local-only override for a new Compose project, never mount on a real catalog.
+services:
+  db:
+    volumes:
+      - ./db/demo/seed_fictional_webtoons.sql:/docker-entrypoint-initdb.d/70-fictional.sql:ro
+      - ./db/demo/seed_fictional_webtoons_11_30.sql:/docker-entrypoint-initdb.d/71-fictional.sql:ro
+  ai:
+    environment:
+      WEBTOON_RECOMMENDATION_PROVIDERS: contentlab_demo_fictional
+  web:
+    environment:
+      CONTENTLAB_AUTH_COOKIE_SECURE: "false"

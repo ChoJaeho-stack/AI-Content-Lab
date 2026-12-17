@@ -1,0 +1,50 @@
+{
+ "rows": [
+  {
+   "name": "추천",
+   "users": 10,
+   "samples": [
+    3713.926,
+    "TimeoutError",
+    "TimeoutError",
+    "TimeoutError",
+    3714.453,
+    8982.366,
+    "TimeoutError",
+    "TimeoutError",
+    3872.699,
+    7694.063,
+    "TimeoutError",
+    "TimeoutError",
+    6647.4,
+    "TimeoutError",
+    "TimeoutError",
+    "TimeoutError",
+    1737.927,
+    10329.639,
+    "TimeoutError",
+    "TimeoutError",
+    7806.002,
+    "TimeoutError",
+    "TimeoutError",
+    "TimeoutError",
+    "TimeoutError",
+    54079.573,
+    3562.459,
+    2375.676,
+    1746.569,
+    9678.879,
+    "TimeoutError",
+    "TimeoutError",
+    6613.966,
+    "TimeoutError",
+    "TimeoutError",
+    "TimeoutError",
+    12763.126,
+    "TimeoutError",
+    "TimeoutError",
+    "TimeoutError"
+   ]
+  }
+ ]
+}

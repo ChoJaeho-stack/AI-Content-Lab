@@ -1,0 +1,14 @@
+global:
+  scrape_interval: 5s
+  scrape_timeout: 4s
+scrape_configs:
+  - job_name: contentlab
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['host.docker.internal:19091']
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: '(http_server_requests_seconds_.*|contentlab_cache_events_total|jvm_.*|hikaricp_.*|process_cpu_usage|system_cpu_usage)'
+        action: keep
+      - regex: 'exception|error|application|user|username'
+        action: labeldrop

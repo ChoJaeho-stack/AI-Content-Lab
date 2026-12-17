@@ -1,0 +1,39 @@
+{
+ "phases": [
+  {
+   "phase": "offline",
+   "requests": 60,
+   "events": {
+    "unavailable": 8
+   }
+  },
+  {
+   "phase": "offline",
+   "requests": 120,
+   "events": {
+    "unavailable": 8
+   }
+  },
+  {
+   "phase": "recovered",
+   "requests": 12,
+   "events": {
+    "unavailable": 0
+   }
+  },
+  {
+   "phase": "recovered",
+   "requests": 60,
+   "events": {
+    "unavailable": 0
+   }
+  },
+  {
+   "phase": "recovered",
+   "requests": 120,
+   "events": {
+    "unavailable": 0
+   }
+  }
+ ]
+}

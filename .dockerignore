@@ -1,0 +1,6 @@
+**
+!Dockerfile.ai
+!requirements-container.txt
+!ai_server.py
+!database.py
+!webtoon_personalization.py

@@ -1,0 +1,70 @@
+-- Additive fictional-only portfolio demo catalog. No publisher works or art.
+SET NAMES utf8mb4;
+INSERT INTO contents (id,type,title,overview,genre_ids,rating,popularity,ott,poster_url) VALUES
+ (990000000011, 'webtoon', '[가상 웹툰] 바람 우체부의 지도', '[가상 창작] 산맥 너머 전하지 못한 편지을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000012, 'webtoon', '[가상 웹툰] 수상한 박물관 야간반', '[가상 창작] 밤마다 전시품이 말을 건다을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000013, 'webtoon', '[가상 웹툰] 고래별 기상대', '[가상 창작] 바다 위 기후 관측소의 사계절을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000014, 'webtoon', '[가상 웹툰] 마법사의 분실물 센터', '[가상 창작] 주인을 잃은 마법 도구의 사연을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000015, 'webtoon', '[가상 웹툰] 우리 반 로봇 동아리', '[가상 창작] 고장 난 로봇과 대회 준비을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000016, 'webtoon', '[가상 웹툰] 벽 너머의 작은 왕국', '[가상 창작] 낡은 벽화 속 세계를 발견하다을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000017, 'webtoon', '[가상 웹툰] 새벽 세 시 라디오', '[가상 창작] 익명의 사연이 이어 주는 밤을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000018, 'webtoon', '[가상 웹툰] 빗방울 수집가', '[가상 창작] 비가 남긴 기억을 모으는 아이을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000019, 'webtoon', '[가상 웹툰] 달리기부의 마지막 계절', '[가상 창작] 전국 대회를 향한 마지막 도전을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000020, 'webtoon', '[가상 웹툰] 유령 아파트 관리일지', '[가상 창작] 새 관리인이 만난 이웃들을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000021, 'webtoon', '[가상 웹툰] 산호숲 탐험일지', '[가상 창작] 잠수부 남매가 찾는 바닷길을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000022, 'webtoon', '[가상 웹툰] 책방 고양이의 비밀', '[가상 창작] 책장을 지키는 고양이의 밤을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000023, 'webtoon', '[가상 웹툰] 시간표 밖의 우리', '[가상 창작] 빈 교실에서 시작된 밴드을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000024, 'webtoon', '[가상 웹툰] 온실 속 탐정단', '[가상 창작] 식물의 흔적에서 단서를 찾다을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000025, 'webtoon', '[가상 웹툰] 우주 택배 404호', '[가상 창작] 주소가 없는 행성으로 향하는 배송을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000026, 'webtoon', '[가상 웹툰] 마지막 빵집의 약속', '[가상 창작] 동네 빵집을 지키려는 두 친구을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000027, 'webtoon', '[가상 웹툰] 그림자 극장의 초대장', '[가상 창작] 막이 오르면 그림자가 움직인다을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000028, 'webtoon', '[가상 웹툰] 꼬마 용의 성장일기', '[가상 창작] 사람 마을에서 배우는 용의 예절을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000029, 'webtoon', '[가상 웹툰] 눈꽃 마을 사진관', '[가상 창작] 오래된 사진 속 겨울을 복원하다을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL),
+ (990000000030, 'webtoon', '[가상 웹툰] 지하철 끝역 안내소', '[가상 창작] 종착역에서 만나는 낯선 이야기을 배경으로 인물들이 새로운 사건과 선택을 마주하는 오리지널 시연 작품입니다.', JSON_ARRAY(), 0, 0, JSON_ARRAY(), NULL)
+ON DUPLICATE KEY UPDATE title=VALUES(title),overview=VALUES(overview),poster_url=VALUES(poster_url);
+
+INSERT INTO content_external_ids (provider_code,external_id,content_type,content_id,source_url) VALUES
+ ('contentlab_demo_fictional', 'demo-11', 'webtoon', 990000000011, NULL),
+ ('contentlab_demo_fictional', 'demo-12', 'webtoon', 990000000012, NULL),
+ ('contentlab_demo_fictional', 'demo-13', 'webtoon', 990000000013, NULL),
+ ('contentlab_demo_fictional', 'demo-14', 'webtoon', 990000000014, NULL),
+ ('contentlab_demo_fictional', 'demo-15', 'webtoon', 990000000015, NULL),
+ ('contentlab_demo_fictional', 'demo-16', 'webtoon', 990000000016, NULL),
+ ('contentlab_demo_fictional', 'demo-17', 'webtoon', 990000000017, NULL),
+ ('contentlab_demo_fictional', 'demo-18', 'webtoon', 990000000018, NULL),
+ ('contentlab_demo_fictional', 'demo-19', 'webtoon', 990000000019, NULL),
+ ('contentlab_demo_fictional', 'demo-20', 'webtoon', 990000000020, NULL),
+ ('contentlab_demo_fictional', 'demo-21', 'webtoon', 990000000021, NULL),
+ ('contentlab_demo_fictional', 'demo-22', 'webtoon', 990000000022, NULL),
+ ('contentlab_demo_fictional', 'demo-23', 'webtoon', 990000000023, NULL),
+ ('contentlab_demo_fictional', 'demo-24', 'webtoon', 990000000024, NULL),
+ ('contentlab_demo_fictional', 'demo-25', 'webtoon', 990000000025, NULL),
+ ('contentlab_demo_fictional', 'demo-26', 'webtoon', 990000000026, NULL),
+ ('contentlab_demo_fictional', 'demo-27', 'webtoon', 990000000027, NULL),
+ ('contentlab_demo_fictional', 'demo-28', 'webtoon', 990000000028, NULL),
+ ('contentlab_demo_fictional', 'demo-29', 'webtoon', 990000000029, NULL),
+ ('contentlab_demo_fictional', 'demo-30', 'webtoon', 990000000030, NULL)
+ON DUPLICATE KEY UPDATE content_id=VALUES(content_id),source_url=VALUES(source_url);
+
+INSERT INTO webtoon_metadata (content_id,content_type,service_platform,official_url,authors,genre_tags,story_tags,mood_tags,pacing,serial_status,source_provider) VALUES
+ (990000000011, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('모험'), JSON_ARRAY('여정'), JSON_ARRAY('희망'), '빠름', 'sample', 'contentlab_demo_fictional'),
+ (990000000012, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('미스터리'), JSON_ARRAY('유물'), JSON_ARRAY('호기심'), '보통', 'sample', 'contentlab_demo_fictional'),
+ (990000000013, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('SF'), JSON_ARRAY('기후'), JSON_ARRAY('차분함'), '느림', 'sample', 'contentlab_demo_fictional'),
+ (990000000014, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('판타지'), JSON_ARRAY('마법'), JSON_ARRAY('따뜻함'), '보통', 'sample', 'contentlab_demo_fictional'),
+ (990000000015, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('학원'), JSON_ARRAY('로봇'), JSON_ARRAY('유쾌함'), '빠름', 'sample', 'contentlab_demo_fictional'),
+ (990000000016, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('판타지'), JSON_ARRAY('벽화'), JSON_ARRAY('신비로움'), '보통', 'sample', 'contentlab_demo_fictional'),
+ (990000000017, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('일상'), JSON_ARRAY('라디오'), JSON_ARRAY('잔잔함'), '느림', 'sample', 'contentlab_demo_fictional'),
+ (990000000018, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('드라마'), JSON_ARRAY('기억'), JSON_ARRAY('감성적'), '느림', 'sample', 'contentlab_demo_fictional'),
+ (990000000019, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('청춘'), JSON_ARRAY('육상'), JSON_ARRAY('열정'), '빠름', 'sample', 'contentlab_demo_fictional'),
+ (990000000020, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('코미디'), JSON_ARRAY('유령'), JSON_ARRAY('유쾌함'), '보통', 'sample', 'contentlab_demo_fictional'),
+ (990000000021, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('모험'), JSON_ARRAY('바다'), JSON_ARRAY('희망'), '빠름', 'sample', 'contentlab_demo_fictional'),
+ (990000000022, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('판타지'), JSON_ARRAY('책방'), JSON_ARRAY('포근함'), '느림', 'sample', 'contentlab_demo_fictional'),
+ (990000000023, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('음악'), JSON_ARRAY('밴드'), JSON_ARRAY('활기참'), '빠름', 'sample', 'contentlab_demo_fictional'),
+ (990000000024, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('추리'), JSON_ARRAY('온실'), JSON_ARRAY('차분함'), '보통', 'sample', 'contentlab_demo_fictional'),
+ (990000000025, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('SF'), JSON_ARRAY('택배'), JSON_ARRAY('모험'), '빠름', 'sample', 'contentlab_demo_fictional'),
+ (990000000026, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('일상'), JSON_ARRAY('빵집'), JSON_ARRAY('따뜻함'), '느림', 'sample', 'contentlab_demo_fictional'),
+ (990000000027, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('미스터리'), JSON_ARRAY('극장'), JSON_ARRAY('긴장감'), '보통', 'sample', 'contentlab_demo_fictional'),
+ (990000000028, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('판타지'), JSON_ARRAY('용'), JSON_ARRAY('유쾌함'), '빠름', 'sample', 'contentlab_demo_fictional'),
+ (990000000029, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('드라마'), JSON_ARRAY('사진'), JSON_ARRAY('감동'), '느림', 'sample', 'contentlab_demo_fictional'),
+ (990000000030, 'webtoon', 'AI CONTENT LAB 가상 시연', NULL, JSON_ARRAY('AI CONTENT LAB 가상 창작'), JSON_ARRAY('휴먼'), JSON_ARRAY('여행'), JSON_ARRAY('잔잔함'), '보통', 'sample', 'contentlab_demo_fictional')
+ON DUPLICATE KEY UPDATE service_platform=VALUES(service_platform),authors=VALUES(authors),genre_tags=VALUES(genre_tags),story_tags=VALUES(story_tags),mood_tags=VALUES(mood_tags),pacing=VALUES(pacing),serial_status=VALUES(serial_status),source_provider=VALUES(source_provider);
